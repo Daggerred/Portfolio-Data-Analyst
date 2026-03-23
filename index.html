@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shailendra Singh Sisodia — Product Analyst Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --border: rgba(255, 255, 255, 0.08);
+            --border2: rgba(255, 255, 255, 0.14);
+            --text: #f0ede8;
+            --muted: #7a7872;
+            --accent: #c8f064;
+            --accent2: #64c8f0;
+            --accent3: #f0a064;
+            --red: #f06464;
+            --green: #64d49a;
+            --font-display: 'DM Serif Display', serif;
+            --font-body: 'Syne', sans-serif;
+            --font-mono: 'DM Mono', monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 15px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NOISE TEXTURE OVERLAY */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 2.5rem 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 80% at 20% 60%, black 40%, transparent 80%);
+        }
+
+        .hero-accent {
+            position: absolute;
+            top: 15%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(200, 240, 100, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .hero-tag::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            line-height: 1.0;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            max-width: 900px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            margin-top: 2rem;
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .hero-pills {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 5px 12px;
+            border: 1px solid var(--border2);
+            border-radius: 100px;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+
+        .pill.hi {
+            border-color: rgba(200, 240, 100, 0.3);
+            color: var(--accent);
+        }
+
+        /* SCROLL INDICATOR */
+        .scroll-ind {
+            position: absolute;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        .scroll-ind::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--muted), transparent);
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: .4
+            }
+
+            50% {
+                opacity: .9
+            }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 6rem 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 3rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* METRICS ROW */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .metric-cell {
+            background: var(--surface);
+            padding: 1.75rem 1.5rem;
+            transition: background .2s;
+        }
+
+        .metric-cell:hover {
+            background: var(--surface2);
+        }
+
+        .metric-cell .val {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            line-height: 1;
+            margin-bottom: .4rem;
+        }
+
+        .metric-cell .val.g {
+            color: var(--accent);
+        }
+
+        .metric-cell .val.b {
+            color: var(--accent2);
+        }
+
+        .metric-cell .val.o {
+            color: var(--accent3);
+        }
+
+        .metric-cell .val.r {
+            color: var(--red);
+        }
+
+        .metric-cell .lbl {
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+        }
+
+        .metric-cell .delta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .up {
+            color: var(--green);
+        }
+
+        .dn {
+            color: var(--red);
+        }
+
+        /* TABS */
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+            gap: 0;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            font-family: var(--font-body);
+            font-size: 13px;
+            padding: .75rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            white-space: nowrap;
+            letter-spacing: 0.04em;
+            position: relative;
+            transition: color .2s;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform .2s;
+        }
+
+        .tab-btn.active {
+            color: var(--text);
+        }
+
+        .tab-btn.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn .3s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* CHART CONTAINERS */
+        .chart-outer {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-outer h3 {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+        }
+
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .leg {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+        }
+
+        /* INSIGHTS */
+        .insight {
+            border-left: 2px solid var(--border2);
+            padding: .75rem 1.25rem;
+            margin-bottom: .75rem;
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.65;
+            border-radius: 0 8px 8px 0;
+            background: var(--surface);
+            transition: border-color .2s;
+        }
+
+        .insight:hover {
+            border-left-color: var(--accent);
+        }
+
+        .insight.g {
+            border-left-color: rgba(100, 212, 154, 0.4);
+        }
+
+        .insight.w {
+            border-left-color: rgba(240, 160, 100, 0.4);
+        }
+
+        .insight.r {
+            border-left-color: rgba(240, 100, 100, 0.4);
+        }
+
+        .insight strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* TWO COL */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding-left: 0;
+        }
+
+        .tl-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            position: relative;
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: 119px;
+            top: 8px;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .tl-item:last-child::before {
+            display: none;
+        }
+
+        .tl-week {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            padding-top: 2px;
+            letter-spacing: 0.05em;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: 114px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--accent);
+        }
+
+        .tl-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: .25rem;
+        }
+
+        .tl-content p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* SQL BLOCKS */
+        .sql-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .sql-header {
+            padding: .75rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sql-header h3 {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+        }
+
+        .sql-badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 100px;
+            background: rgba(200, 240, 100, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(200, 240, 100, 0.2);
+        }
+
+        pre.sql {
+            padding: 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            line-height: 1.85;
+            color: #9ca3a0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .kw {
+            color: #64c8f0;
+        }
+
+        .fn {
+            color: #c8f064;
+        }
+
+        .str {
+            color: #f0a064;
+        }
+
+        .cm {
+            color: #4a4a4a;
+            font-style: italic;
+        }
+
+        /* TAGS */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            border: 1px solid var(--border2);
+            color: var(--muted);
+            transition: all .2s;
+        }
+
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .tag.g {
+            border-color: rgba(100, 212, 154, 0.3);
+            color: var(--green);
+        }
+
+        .tag.b {
+            border-color: rgba(100, 200, 240, 0.3);
+            color: var(--accent2);
+        }
+
+        .tag.o {
+            border-color: rgba(240, 160, 100, 0.3);
+            color: var(--accent3);
+        }
+
+        /* ABOUT SECTION */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .about-body {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .about-body strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .about-sidebar {}
+
+        .skill-block {
+            margin-bottom: 1.75rem;
+        }
+
+        .skill-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: .75rem;
+        }
+
+        .skill-bar-row {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            margin-bottom: .5rem;
+        }
+
+        .skill-name {
+            font-size: 12px;
+            color: var(--muted);
+            min-width: 80px;
+        }
+
+        .skill-bar {
+            flex: 1;
+            height: 3px;
+            background: var(--surface2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            width: 0;
+            transition: width 1.2s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .skill-pct {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+            min-width: 28px;
+            text-align: right;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 100%;
+        }
+
+        .footer-name {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            letter-spacing: -0.01em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* FUNNEL SELECT */
+        select {
+            background: var(--surface2);
+            border: 1px solid var(--border2);
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* HERO ANIMATE */
+        .hero-tag,
+        .hero h1,
+        .hero-sub,
+        .hero-pills {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroIn .8s cubic-bezier(.4, 0, .2, 1) forwards;
+        }
+
+        .hero-tag {
+            animation-delay: .1s;
+        }
+
+        .hero h1 {
+            animation-delay: .25s;
+        }
+
+        .hero-sub {
+            animation-delay: .4s;
+        }
+
+        .hero-pills {
+            animation-delay: .55s;
+        }
+
+        @keyframes heroIn {
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 760px) {
+            nav {
+                padding: 1rem 1.25rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 4rem 1.25rem;
+            }
+
+            .hero {
+                padding: 0 1.25rem 4rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .tl-item {
+                grid-template-columns: 80px 1fr;
+                gap: 1rem;
+            }
+
+            .tl-item::before {
+                left: 79px;
+            }
+
+            .tl-dot {
+                left: 74px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <span class="nav-logo">SSS / Portfolio</span>
+        <div class="nav-links">
+            <a href="#work">Work</a>
+            <a href="#sql">SQL</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-accent"></div>
+        <div class="hero-tag">Product Analyst · Mumbai, India</div>
+        <h1>Data that<br>drives <em>decisions,</em><br>not reports.</h1>
+        <p class="hero-sub">3+ years turning messy production data into sharp product insights. SQL-first,
+            hypothesis-driven, AI-accelerated.</p>
+        <div class="hero-pills">
+            <span class="pill hi">SQL / MySQL / PostgreSQL</span>
+            <span class="pill hi">AI-Assisted Analysis</span>
+            <span class="pill">Funnel Analysis</span>
+            <span class="pill">Anomaly Detection</span>
+            <span class="pill">Cohort Thinking</span>
+            <span class="pill">HRMS / SaaS</span>
+            <span class="pill">GPT Workflows</span>
+            <span class="pill">Excel Dashboards</span>
+        </div>
+        <div class="scroll-ind">scroll</div>
+    </div>
+
+    <!-- WORK SECTION -->
+    <section id="work">
+        <div class="section-label">Selected work</div>
+        <div class="section-title">Analytics <em>in production</em></div>
+
+        <div class="metrics-row">
+            <div class="metric-cell">
+                <div class="val g">~30%</div>
+                <div class="lbl">Recurring issue reduction</div>
+                <div class="delta up">↑ via pattern-based fixes</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val b">50–200K</div>
+                <div class="lbl">Rows per analysis</div>
+                <div class="delta" style="color:var(--muted)">production scale</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val o">20–50</div>
+                <div class="lbl">SQL queries / day</div>
+                <div class="delta" style="color:var(--muted)">hypothesis-driven</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val g">~22%</div>
+                <div class="lbl">Faster investigation</div>
+                <div class="delta up">↑ via GPT-assisted SQL</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val b">~25%</div>
+                <div class="lbl">Faster reporting</div>
+                <div class="delta up">↑ Hansa Research</div>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('funnel', this)">01 — Workflow Funnel</button>
+            <button class="tab-btn" onclick="switchTab('anomaly', this)">02 — Anomaly Detection</button>
+            <button class="tab-btn" onclick="switchTab('hansa', this)">03 — Hansa Research</button>
+        </div>
+
+        <!-- FUNNEL -->
+        <div class="tab-panel active" id="panel-funnel">
+            <div class="two-col" style="margin-bottom:1.5rem">
+                <div>
+                    <h2
+                        style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:.75rem;line-height:1.2">
+                        HRMS Workflow<br>Drop-off Analysis</h2>
+                    <p style="font-size:14px;color:var(--muted);line-height:1.7">Analyzed multi-stage approval workflows
+                        across 124K+ records to identify where employees were falling out of completion — and why.</p>
+                    <div class="tags" style="margin-top:1rem">
+                        <span class="tag b">MySQL</span>
+                        <span class="tag g">Cohort Analysis</span>
+                        <span class="tag o">Hypothesis Testing</span>
+                        <span class="tag">GPT-assisted</span>
+                    </div>
+                </div>
+                <div
+                    style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden">
+                    <div style="background:var(--surface);padding:1.25rem">
+                        <div style="font-family:var(--font-display);font-size:2rem;color:var(--accent)">61.4%</div>
+                        <div style="font-size:12px;color:var(--muted)">Completion rate</div>
+                        <div style="font-family:var(--font-mono);font-size:11px;color:var(--red);margin-top:3px">↓ from
+                            74% baseline</div>
+                    </div>
+                    <div style="background:var(--surface);padding:1.25rem">
+                        <div style="font-family:var(--font-display);font-size:2rem;color:var(--accent3)">Stage 3</div>
+                        <div style="font-size:12px;color:var(--muted)">Primary drop-off</div>
+                        <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:3px">L2
+                            hierarchy gap</div>
+                    </div>
+                    <div style="background:var(--surface);padding:1.25rem">
+                        <div style="font-family:var(--font-display);font-size:2rem;color:var(--green)">79%</div>
+                        <div style="font-size:12px;color:var(--muted)">Post-fix Stage 3 rate</div>
+                        <div style="font-family:var(--font-mono);font-size:11px;color:var(--green);margin-top:3px">↑
+                            from 58%</div>
+                    </div>
+                    <div style="background:var(--surface);padding:1.25rem">
+                        <div style="font-family:var(--font-display);font-size:2rem;color:var(--accent2)">3.2d</div>
+                        <div style="font-size:12px;color:var(--muted)">Avg Finance latency</div>
+                        <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:3px">Stage
+                            5 bottleneck</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-outer">
+                <h3>Approval funnel — completion % per stage
+                    <select id="funnel-mod" onchange="updateFunnel()" style="margin-left:1rem">
+                        <option value="leave">Leave approval</option>
+                        <option value="expense">Expense claims</option>
+                        <option value="onboard">Onboarding</option>
+                    </select>
+                </h3>
+                <div class="legend">
+                    <span><span class="leg" style="background:#c8f064"></span>Completion %</span>
+                    <span><span class="leg" style="background:#f06464"></span>Drop-off %</span>
+                </div>
+                <div class="chart-wrap" style="height:280px"><canvas id="funnelChart"></canvas></div>
+            </div>
+
+            <div>
+                <div class="insight g"><strong>Root cause found:</strong> Stage 3 drop-off traced to missing L2 manager
+                    nodes in 14% of org units — workflow engine timed out silently with no error surfaced to users.
+                </div>
+                <div class="insight w"><strong>Secondary bottleneck:</strong> Stage 5 (Finance sign-off) adds avg 3.2
+                    days — not a drop-off but inflates total time-to-complete by 40%.</div>
+                <div class="insight g"><strong>After fix:</strong> Patching hierarchy configs lifted Stage 3 from 58% →
+                    79% in the next cycle. Monitored via weekly SQL report.</div>
+            </div>
+        </div>
+
+        <!-- ANOMALY -->
+        <div class="tab-panel" id="panel-anomaly">
+            <div class="two-col" style="margin-bottom:1.5rem">
+                <div>
+                    <h2
+                        style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:.75rem;line-height:1.2">
+                        Attendance API Sync<br>Anomaly Investigation</h2>
+                    <p style="font-size:14px;color:var(--muted);line-height:1.7">Detected a pattern of attendance
+                        mismatches across 207K records, traced to a batch job colliding with API sync windows, with
+                        downstream payroll impact.</p>
+                    <div class="tags" style="margin-top:1rem">
+                        <span class="tag b">Cross-source validation</span>
+                        <span class="tag g">API vs DB comparison</span>
+                        <span class="tag o">Pattern detection</span>
+                    </div>
+                </div>
+                <div
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem">
+                    <div
+                        style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:1rem;letter-spacing:.05em">
+                        ANOMALY BREAKDOWN</div>
+                    <div id="anomaly-breakdown"></div>
+                </div>
+            </div>
+
+            <div class="chart-outer">
+                <h3>Anomaly frequency by day of week</h3>
+                <div class="legend">
+                    <span><span class="leg" style="background:#f06464"></span>API sync failures</span>
+                    <span><span class="leg" style="background:#f0a064"></span>Duplicate punches</span>
+                    <span><span class="leg" style="background:#64c8f0"></span>Missing check-outs</span>
+                </div>
+                <div class="chart-wrap" style="height:280px"><canvas id="anomalyChart"></canvas></div>
+            </div>
+
+            <div style="margin-top:1.5rem">
+                <div
+                    style="font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem">
+                    Investigation timeline</div>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-week">Week 1</div>
+                        <div class="tl-dot"></div>
+                        <div class="tl-content">
+                            <h4>Pattern detected</h4>
+                            <p>Anomaly spike on Mon/Fri night shifts. Wrote 12 SQL queries cross-joining API log table
+                                with attendance DB to isolate the mismatch window to a ~11-min delta.</p>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-week">Week 2</div>
+                        <div class="tl-dot" style="border-color:var(--accent3)"></div>
+                        <div class="tl-content">
+                            <h4>Hypothesis validated</h4>
+                            <p>Confirmed API sync delay of 8–14 min during batch job window (23:00–01:00). Used GPT to
+                                generate edge-case queries 3× faster, reducing investigation time by ~22%.</p>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-week">Week 3</div>
+                        <div class="tl-dot" style="border-color:var(--accent2)"></div>
+                        <div class="tl-content">
+                            <h4>Fix scoped & shipped</h4>
+                            <p>Engineering moved batch window to 02:30. Anomaly rate dropped from 4.3% → 0.9% over the
+                                next 30 days. Recurrence monitoring added to team KPI dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HANSA -->
+        <div class="tab-panel" id="panel-hansa">
+            <div style="margin-bottom:1.5rem">
+                <h2
+                    style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:.75rem;line-height:1.2">
+                    Hansa Research Group —<br>Data & Process Analytics</h2>
+                <p style="font-size:14px;color:var(--muted);line-height:1.7;max-width:640px">Cleaned, standardized, and
+                    analyzed 10K–50K row datasets for business research reporting. Built Excel dashboards and reduced
+                    turnaround time by ~25% through process standardization.</p>
+            </div>
+
+            <div class="two-col">
+                <div class="chart-outer">
+                    <h3>Report turnaround time (days)</h3>
+                    <div class="chart-wrap" style="height:220px"><canvas id="hansaBar"></canvas></div>
+                </div>
+                <div class="chart-outer">
+                    <h3>Data error type breakdown</h3>
+                    <div class="chart-wrap" style="height:220px"><canvas id="hansaPie"></canvas></div>
+                </div>
+            </div>
+
+            <div class="insight g"><strong>Key win:</strong> Standardised the data ingestion template across 6 field
+                research teams — eliminated the #1 class of formatting errors, saving ~2 days of rework per reporting
+                cycle.</div>
+            <div class="insight" style="margin-top:.75rem"><strong>Methods:</strong> Excel pivot tables,
+                VLOOKUP/INDEX-MATCH, conditional formatting, cross-source deduplication, structured stakeholder
+                reporting.</div>
+
+            <div class="tags" style="margin-top:1.25rem">
+                <span class="tag b">Excel Advanced</span>
+                <span class="tag b">Pivot Tables</span>
+                <span class="tag g">Data Deduplication</span>
+                <span class="tag g">Outlier Flagging</span>
+                <span class="tag o">Stakeholder Reports</span>
+                <span class="tag o">Business KPIs</span>
+                <span class="tag">10K–50K row datasets</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SQL SECTION -->
+    <section id="sql" style="border-top:1px solid var(--border)">
+        <div class="section-label">SQL playbook</div>
+        <div class="section-title">Queries that<br><em>found</em> the answer</div>
+
+        <div class="sql-wrap">
+            <div class="sql-header">
+                <h3>workflow_drop_off.sql — stage completion rates</h3>
+                <span class="sql-badge">MySQL</span>
+            </div>
+            <pre class="sql"><span class="cm">-- Identify drop-off % at each workflow stage (last 90 days)</span>
+<span class="kw">SELECT</span>
+    stage_name,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> initiated,
+    <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> status = <span class="str">'completed'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> completed,
+    <span class="fn">ROUND</span>(
+        <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> status = <span class="str">'completed'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) * 100.0
+        / <span class="fn">COUNT</span>(*), 2
+    ) <span class="kw">AS</span> completion_pct,
+    <span class="fn">COUNT</span>(*) - <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> status = <span class="str">'completed'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> drop_off_count
+<span class="kw">FROM</span>   workflow_events
+<span class="kw">WHERE</span>  created_at >= <span class="fn">DATE_SUB</span>(<span class="fn">CURDATE</span>(), <span class="kw">INTERVAL</span> 90 <span class="kw">DAY</span>)
+<span class="kw">GROUP BY</span> stage_name
+<span class="kw">ORDER BY</span> completion_pct <span class="kw">ASC</span>;</pre>
+        </div>
+
+        <div class="sql-wrap">
+            <div class="sql-header">
+                <h3>api_attendance_mismatch.sql — cross-source validation</h3>
+                <span class="sql-badge">MySQL</span>
+            </div>
+            <pre class="sql"><span class="cm">-- Detect attendance records where API sync time diverged > 10 min from DB punch</span>
+<span class="kw">SELECT</span>
+    a.employee_id,
+    a.punch_time                                              <span class="kw">AS</span> db_punch,
+    l.api_sync_time,
+    <span class="fn">TIMESTAMPDIFF</span>(<span class="kw">MINUTE</span>, l.api_sync_time, a.punch_time)   <span class="kw">AS</span> delta_min,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN ABS</span>(<span class="fn">TIMESTAMPDIFF</span>(<span class="kw">MINUTE</span>, l.api_sync_time, a.punch_time)) > 10
+        <span class="kw">THEN</span> <span class="str">'anomaly'</span>
+        <span class="kw">ELSE</span> <span class="str">'ok'</span>
+    <span class="kw">END</span>                                                       <span class="kw">AS</span> sync_status
+<span class="kw">FROM</span>   attendance_records a
+<span class="kw">LEFT JOIN</span> api_sync_log l
+    <span class="kw">ON</span>  a.employee_id = l.employee_id
+    <span class="kw">AND DATE</span>(a.punch_time) = <span class="kw">DATE</span>(l.api_sync_time)
+<span class="kw">WHERE</span>  a.punch_date >= <span class="fn">DATE_SUB</span>(<span class="fn">CURDATE</span>(), <span class="kw">INTERVAL</span> 90 <span class="kw">DAY</span>)
+<span class="kw">ORDER BY</span> delta_min <span class="kw">DESC</span>;</pre>
+        </div>
+
+        <div class="sql-wrap">
+            <div class="sql-header">
+                <h3>payroll_discrepancy.sql — attendance vs payroll reconciliation</h3>
+                <span class="sql-badge">MySQL</span>
+            </div>
+            <pre class="sql"><span class="cm">-- Flag employees where payroll days and attendance days diverge by > 1</span>
+<span class="kw">SELECT</span>
+    p.employee_id,
+    p.month_year,
+    p.payable_days                                           <span class="kw">AS</span> payroll_days,
+    <span class="fn">COUNT</span>(a.id)                                             <span class="kw">AS</span> attendance_days,
+    p.payable_days - <span class="fn">COUNT</span>(a.id)                           <span class="kw">AS</span> discrepancy,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> p.payable_days - <span class="fn">COUNT</span>(a.id) > 0  <span class="kw">THEN</span> <span class="str">'overpaid_risk'</span>
+        <span class="kw">WHEN</span> p.payable_days - <span class="fn">COUNT</span>(a.id) < 0  <span class="kw">THEN</span> <span class="str">'underpaid_risk'</span>
+    <span class="kw">END</span>                                                      <span class="kw">AS</span> risk_flag
+<span class="kw">FROM</span>   payroll_summary p
+<span class="kw">LEFT JOIN</span> attendance_records a
+    <span class="kw">ON</span>  p.employee_id = a.employee_id
+    <span class="kw">AND</span> a.month_year  = p.month_year
+    <span class="kw">AND</span> a.status      = <span class="str">'present'</span>
+<span class="kw">GROUP BY</span> p.employee_id, p.payable_days, p.month_year
+<span class="kw">HAVING</span>  <span class="fn">ABS</span>(p.payable_days - <span class="fn">COUNT</span>(a.id)) > 1
+<span class="kw">ORDER BY</span> <span class="fn">ABS</span>(discrepancy) <span class="kw">DESC</span>;</pre>
+        </div>
+
+        <div class="sql-wrap">
+            <div class="sql-header">
+                <h3>hierarchy_gap_finder.sql — root cause validation</h3>
+                <span class="sql-badge">MySQL</span>
+            </div>
+            <pre class="sql"><span class="cm">-- Find org units missing an L2 approver — root cause of Stage 3 drop-offs</span>
+<span class="kw">SELECT</span>
+    o.org_unit_id,
+    o.org_unit_name,
+    o.total_employees,
+    <span class="fn">COUNT</span>(h.manager_id)                                     <span class="kw">AS</span> l2_managers_mapped,
+    <span class="kw">CASE WHEN</span> <span class="fn">COUNT</span>(h.manager_id) = 0 <span class="kw">THEN</span> <span class="str">'missing_l2'</span> <span class="kw">ELSE</span> <span class="str">'ok'</span> <span class="kw">END</span> <span class="kw">AS</span> hierarchy_status
+<span class="kw">FROM</span>   org_units o
+<span class="kw">LEFT JOIN</span> hierarchy_config h
+    <span class="kw">ON</span>  o.org_unit_id = h.org_unit_id
+    <span class="kw">AND</span> h.approver_level = 2
+    <span class="kw">AND</span> h.is_active = 1
+<span class="kw">GROUP BY</span> o.org_unit_id, o.org_unit_name, o.total_employees
+<span class="kw">HAVING</span>  hierarchy_status = <span class="str">'missing_l2'</span>
+<span class="kw">ORDER BY</span> o.total_employees <span class="kw">DESC</span>;</pre>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" style="border-top:1px solid var(--border)">
+        <div class="section-label">Background</div>
+        <div class="section-title">Analyst,<br><em>not reporter.</em></div>
+
+        <div class="about-grid">
+            <div class="about-body">
+                <p style="margin-bottom:1.25rem">I'm a product-focused data analyst with <strong>3+ years</strong>
+                    working on large-scale SaaS systems at Convergence IT Services, where I operate at the intersection
+                    of engineering, product, and operations data.</p>
+                <p style="margin-bottom:1.25rem">My approach is <strong>hypothesis-first</strong>: I don't explore data
+                    hoping something shows up — I form a testable hypothesis, write queries to validate or kill it, and
+                    escalate only when I have something actionable.</p>
+                <p style="margin-bottom:1.25rem">I actively use <strong>GPT and AI tooling</strong> as a core part of my
+                    workflow — not as a novelty, but to accelerate SQL generation, explore edge cases faster, and
+                    improve pattern detection. This has reduced my investigation cycle by ~22%.</p>
+                <p>Currently based in Mumbai. Open to <strong>remote-first product analytics roles</strong> where I can
+                    own analysis end-to-end.</p>
+                <div class="tags" style="margin-top:1.5rem">
+                    <span class="tag g">MCA — Univ. of Mumbai (2022–24)</span>
+                    <span class="tag b">BSc Computer Science (2017–20)</span>
+                    <span class="tag">Convergence IT Services (2024–present)</span>
+                    <span class="tag">Hansa Research Group (2021–22)</span>
+                </div>
+            </div>
+
+            <div class="about-sidebar">
+                <div class="skill-block">
+                    <div class="skill-label">Data & SQL</div>
+                    <div class="skill-bar-row"><span class="skill-name">MySQL</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="92"></div>
+                        </div><span class="skill-pct">92%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">PostgreSQL</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="72"></div>
+                        </div><span class="skill-pct">72%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">Excel</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="88"></div>
+                        </div><span class="skill-pct">88%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">Python</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="45"></div>
+                        </div><span class="skill-pct">45%</span>
+                    </div>
+                </div>
+                <div class="skill-block">
+                    <div class="skill-label">Analytics</div>
+                    <div class="skill-bar-row"><span class="skill-name">Funnel</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="90" style="background:var(--accent2)"></div>
+                        </div><span class="skill-pct">90%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">Anomaly det.</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="85" style="background:var(--accent2)"></div>
+                        </div><span class="skill-pct">85%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">A/B Testing</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="68" style="background:var(--accent2)"></div>
+                        </div><span class="skill-pct">68%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">KPI tracking</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="88" style="background:var(--accent2)"></div>
+                        </div><span class="skill-pct">88%</span>
+                    </div>
+                </div>
+                <div class="skill-block">
+                    <div class="skill-label">AI workflow</div>
+                    <div class="skill-bar-row"><span class="skill-name">GPT prompting</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="88" style="background:var(--accent3)"></div>
+                        </div><span class="skill-pct">88%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">AI SQL gen.</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="82" style="background:var(--accent3)"></div>
+                        </div><span class="skill-pct">82%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <div class="footer-name">Shailendra Singh Sisodia</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:4px">
+                shailendrasinghsisodiarags@gmail.com · +91 84518 82748</div>
+        </div>
+        <div class="footer-links">
+            <a href="https://linkedin.com/in/shailendrasinghsisodia" target="_blank">LinkedIn ↗</a>
+            <a href="mailto:shailendrasinghsisodiarags@gmail.com">Email ↗</a>
+        </div>
+    </footer>
+
+    <script>
+        const funnelData = {
+            leave: { comp: [100, 94, 72, 68, 65, 61], drop: [0, 6, 22, 4, 3, 4] },
+            expense: { comp: [100, 91, 85, 76, 70, 64], drop: [0, 9, 6, 9, 6, 6] },
+            onboard: { comp: [100, 88, 80, 74, 69, 66], drop: [0, 12, 8, 6, 5, 3] }
+        };
+        const stages = ['Initiated', 'Submitted', 'L1 Approval', 'L2 Approval', 'Finance', 'Completed'];
+        const gc = 'rgba(255,255,255,0.05)';
+        const lc = '#4a4a48';
+
+        let funnelChart, anomalyChart, hansaBar, hansaPie;
+
+        function makeChart(id, cfg) {
+            return new Chart(document.getElementById(id), cfg);
+        }
+
+        function buildFunnel(mod) {
+            const d = funnelData[mod];
+            if (funnelChart) funnelChart.destroy();
+            funnelChart = makeChart('funnelChart', {
+                type: 'bar',
+                data: {
+                    labels: stages,
+                    datasets: [
+                        { label: 'Completion %', data: d.comp, backgroundColor: '#c8f064', borderRadius: 4 },
+                        { label: 'Drop-off %', data: d.drop, backgroundColor: '#f06464', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: lc, font: { size: 11, family: 'DM Mono' } }, grid: { color: gc }, border: { display: false } },
+                        y: { ticks: { color: lc, font: { size: 11, family: 'DM Mono' }, callback: v => v + '%' }, grid: { color: gc }, border: { display: false }, max: 110 }
+                    }
+                }
+            });
+        }
+
+        function updateFunnel() {
+            buildFunnel(document.getElementById('funnel-mod').value);
+        }
+
+        function buildAnomaly() {
+            anomalyChart = makeChart('anomalyChart', {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [
+                        { label: 'API sync failures', data: [320, 180, 160, 170, 310, 420, 280], backgroundColor: '#f06464', borderRadius: 3 },
+                        { label: 'Duplicate punches', data: [90, 60, 55, 62, 88, 130, 70], backgroundColor: '#f0a064', borderRadius: 3 },
+                        { label: 'Missing check-outs', data: [210, 130, 115, 120, 195, 260, 150], backgroundColor: '#64c8f0', borderRadius: 3 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { stacked: true, ticks: { color: lc, font: { size: 12, family: 'DM Mono' } }, grid: { display: false }, border: { display: false } },
+                        y: { stacked: true, ticks: { color: lc, font: { size: 11, family: 'DM Mono' } }, grid: { color: gc }, border: { display: false } }
+                    }
+                }
+            });
+
+            // Anomaly breakdown bars
+            const breakdown = [
+                { label: 'API sync failures', val: 4724, pct: 53, color: '#f06464' },
+                { label: 'Missing check-outs', val: 2640, pct: 30, color: '#64c8f0' },
+                { label: 'Duplicate punches', val: 1560, pct: 17, color: '#f0a064' }
+            ];
+            const el = document.getElementById('anomaly-breakdown');
+            el.innerHTML = breakdown.map(b => `
+    <div style="margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <span style="font-size:12px;color:#7a7872">${b.label}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:${b.color}">${b.val.toLocaleString()}</span>
+      </div>
+      <div style="height:3px;background:#1e1e1e;border-radius:2px">
+        <div style="height:100%;width:${b.pct}%;background:${b.color};border-radius:2px;transition:width 1s .3s"></div>
+      </div>
+    </div>
+  `).join('');
+        }
+
+        function buildHansa() {
+            hansaBar = makeChart('hansaBar', {
+                type: 'bar',
+                data: {
+                    labels: ['Before', 'After'],
+                    datasets: [{ data: [8.2, 6.1], backgroundColor: ['#4a4a48', '#c8f064'], borderRadius: 6 }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: lc, font: { size: 12, family: 'DM Mono' } }, grid: { display: false }, border: { display: false } },
+                        y: { ticks: { color: lc, font: { size: 11, family: 'DM Mono' }, callback: v => v + 'd' }, grid: { color: gc }, border: { display: false }, max: 10 }
+                    }
+                }
+            });
+
+            hansaPie = makeChart('hansaPie', {
+                type: 'doughnut',
+                data: {
+                    labels: ['Formatting errors', 'Duplicate rows', 'Missing values', 'Outliers'],
+                    datasets: [{ data: [38, 27, 22, 13], backgroundColor: ['#f06464', '#f0a064', '#64c8f0', '#64d49a'], borderWidth: 0 }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: lc, font: { size: 11, family: 'DM Mono' }, boxWidth: 8, padding: 10 } }
+                    }
+                }
+            });
+        }
+
+        // TAB SWITCHING
+        const chartBuilders = {
+            anomaly: () => { if (!anomalyChart) buildAnomaly(); },
+            hansa: () => { if (!hansaBar) buildHansa(); }
+        };
+
+        function switchTab(id, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('panel-' + id).classList.add('active');
+            if (chartBuilders[id]) chartBuilders[id]();
+        }
+
+        // SKILL BARS — animate on scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.skill-fill').forEach(bar => {
+                        bar.style.width = bar.dataset.w + '%';
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.about-sidebar').forEach(el => observer.observe(el));
+
+        // INIT
+        buildFunnel('leave');
+    </script>
+</body>
+
+</html>
