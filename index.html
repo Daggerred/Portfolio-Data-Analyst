@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shailendra Singh Sisodia — Product Analyst Portfolio</title>
+    <title>Shailendra Singh Sisodia — Customer Success & Product Analytics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -51,7 +51,6 @@
             overflow-x: hidden;
         }
 
-        /* NOISE TEXTURE OVERLAY */
         body::before {
             content: '';
             position: fixed;
@@ -62,7 +61,6 @@
             opacity: 0.4;
         }
 
-        /* NAV */
         nav {
             position: fixed;
             top: 0;
@@ -103,6 +101,28 @@
             color: var(--text);
         }
 
+        /* RESUME DOWNLOAD BTN */
+        .resume-btn {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 7px 16px;
+            background: rgba(200, 240, 100, 0.1);
+            border: 1px solid rgba(200, 240, 100, 0.3);
+            color: var(--accent);
+            border-radius: 100px;
+            text-decoration: none;
+            letter-spacing: 0.06em;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resume-btn:hover {
+            background: rgba(200, 240, 100, 0.18);
+            border-color: var(--accent);
+        }
+
         /* HERO */
         .hero {
             min-height: 100vh;
@@ -117,9 +137,7 @@
         .hero-grid {
             position: absolute;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 60px 60px;
             mask-image: radial-gradient(ellipse 80% 80% at 20% 60%, black 40%, transparent 80%);
         }
@@ -172,7 +190,7 @@
             margin-top: 2rem;
             font-size: 16px;
             color: var(--muted);
-            max-width: 500px;
+            max-width: 560px;
             line-height: 1.7;
         }
 
@@ -198,7 +216,11 @@
             color: var(--accent);
         }
 
-        /* SCROLL INDICATOR */
+        .pill.b {
+            border-color: rgba(100, 200, 240, 0.3);
+            color: var(--accent2);
+        }
+
         .scroll-ind {
             position: absolute;
             bottom: 2.5rem;
@@ -235,7 +257,6 @@
             }
         }
 
-        /* SECTIONS */
         section {
             padding: 6rem 2.5rem;
             max-width: 1200px;
@@ -271,10 +292,10 @@
             letter-spacing: -0.01em;
         }
 
-        /* METRICS ROW */
+        /* METRICS */
         .metrics-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 1px;
             background: var(--border);
             border: 1px solid var(--border);
@@ -400,7 +421,7 @@
             }
         }
 
-        /* CHART CONTAINERS */
+        /* CHARTS */
         .chart-outer {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -488,11 +509,6 @@
         }
 
         /* TIMELINE */
-        .timeline {
-            position: relative;
-            padding-left: 0;
-        }
-
         .tl-item {
             display: grid;
             grid-template-columns: 120px 1fr;
@@ -547,7 +563,7 @@
             line-height: 1.6;
         }
 
-        /* SQL BLOCKS */
+        /* SQL */
         .sql-wrap {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -592,20 +608,20 @@
         }
 
         .kw {
-            color: #64c8f0;
+            color: #64c8f0
         }
 
         .fn {
-            color: #c8f064;
+            color: #c8f064
         }
 
         .str {
-            color: #f0a064;
+            color: #f0a064
         }
 
         .cm {
             color: #4a4a4a;
-            font-style: italic;
+            font-style: italic
         }
 
         /* TAGS */
@@ -646,7 +662,7 @@
             color: var(--accent3);
         }
 
-        /* ABOUT SECTION */
+        /* ABOUT */
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 360px;
@@ -664,8 +680,6 @@
             color: var(--text);
             font-weight: 500;
         }
-
-        .about-sidebar {}
 
         .skill-block {
             margin-bottom: 1.75rem;
@@ -690,7 +704,7 @@
         .skill-name {
             font-size: 12px;
             color: var(--muted);
-            min-width: 80px;
+            min-width: 100px;
         }
 
         .skill-bar {
@@ -717,14 +731,200 @@
             text-align: right;
         }
 
+        /* ── NEW: CLIENT LIFECYCLE SECTION ── */
+        .lifecycle-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .lifecycle-grid::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border2), transparent);
+            z-index: 0;
+        }
+
+        .lc-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 .5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lc-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: .75rem;
+            transition: border-color .2s, background .2s;
+        }
+
+        .lc-step:hover .lc-icon {
+            border-color: var(--accent);
+            background: rgba(200, 240, 100, 0.08);
+        }
+
+        .lc-step h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: .35rem;
+        }
+
+        .lc-step p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .lc-badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 100px;
+            background: rgba(200, 240, 100, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(200, 240, 100, 0.2);
+            margin-top: .5rem;
+        }
+
+        /* ── NEW: RETENTION SCORECARD ── */
+        .scorecard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .scorecard-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: border-color .2s;
+        }
+
+        .scorecard-card:hover {
+            border-color: var(--border2);
+        }
+
+        .scorecard-card .sc-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: .5rem;
+        }
+
+        .scorecard-card .sc-val {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: .35rem;
+        }
+
+        .scorecard-card .sc-desc {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ── NEW: ONBOARDING CHECKLIST ── */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: .75rem;
+            padding: .6rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(100, 212, 154, 0.15);
+            border: 1px solid rgba(100, 212, 154, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            font-size: 10px;
+            color: var(--green);
+        }
+
+        .checklist li strong {
+            color: var(--text);
+        }
+
+        /* CRM TOOLS ROW */
+        .tools-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .tool-chip {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 6px 14px;
+            border: 1px solid var(--border2);
+            border-radius: 6px;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all .2s;
+        }
+
+        .tool-chip:hover {
+            border-color: var(--accent2);
+            color: var(--accent2);
+        }
+
+        .tool-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent2);
+        }
+
         /* FOOTER */
         footer {
             border-top: 1px solid var(--border);
-            padding: 2.5rem 2.5rem;
+            padding: 2.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 100%;
         }
 
         .footer-name {
@@ -736,6 +936,7 @@
         .footer-links {
             display: flex;
             gap: 1.5rem;
+            align-items: center;
         }
 
         .footer-links a {
@@ -750,7 +951,6 @@
             color: var(--accent);
         }
 
-        /* FUNNEL SELECT */
         select {
             background: var(--surface2);
             border: 1px solid var(--border2);
@@ -774,72 +974,76 @@
         }
 
         .hero-tag {
-            animation-delay: .1s;
+            animation-delay: .1s
         }
 
         .hero h1 {
-            animation-delay: .25s;
+            animation-delay: .25s
         }
 
         .hero-sub {
-            animation-delay: .4s;
+            animation-delay: .4s
         }
 
         .hero-pills {
-            animation-delay: .55s;
+            animation-delay: .55s
         }
 
         @keyframes heroIn {
             to {
                 opacity: 1;
-                transform: none;
+                transform: none
             }
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 760px) {
+        @media(max-width:760px) {
             nav {
-                padding: 1rem 1.25rem;
+                padding: 1rem 1.25rem
             }
 
             .nav-links {
-                display: none;
+                display: none
             }
 
             section {
-                padding: 4rem 1.25rem;
+                padding: 4rem 1.25rem
             }
 
             .hero {
-                padding: 0 1.25rem 4rem;
+                padding: 0 1.25rem 4rem
             }
 
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
+            .about-grid,
             .two-col {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr
             }
 
             .tl-item {
                 grid-template-columns: 80px 1fr;
-                gap: 1rem;
+                gap: 1rem
             }
 
             .tl-item::before {
-                left: 79px;
+                left: 79px
             }
 
             .tl-dot {
-                left: 74px;
+                left: 74px
             }
 
             footer {
                 flex-direction: column;
                 gap: 1rem;
-                text-align: center;
+                text-align: center
+            }
+
+            .lifecycle-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem
+            }
+
+            .lifecycle-grid::before {
+                display: none
             }
         }
     </style>
@@ -851,36 +1055,343 @@
         <span class="nav-logo">SSS / Portfolio</span>
         <div class="nav-links">
             <a href="#work">Work</a>
+            <a href="#csm">Client Success</a>
             <a href="#sql">SQL</a>
             <a href="#about">About</a>
         </div>
+        <a class="resume-btn" href="Shailendra_Sisodia_Resume.pdf" download>
+            ↓ Resume
+        </a>
     </nav>
 
     <!-- HERO -->
     <div class="hero">
         <div class="hero-grid"></div>
         <div class="hero-accent"></div>
-        <div class="hero-tag">Product Analyst · Mumbai, India</div>
-        <h1>Data that<br>drives <em>decisions,</em><br>not reports.</h1>
-        <p class="hero-sub">3+ years turning messy production data into sharp product insights. SQL-first,
-            hypothesis-driven, AI-accelerated.</p>
+        <div class="hero-tag">Customer Success · Product Analytics · Mumbai, India</div>
+        <h1>Clients retained.<br>Problems <em>solved.</em><br>Data-backed.</h1>
+        <p class="hero-sub">3+ years driving B2B client success and product insights in SaaS — 98% renewal rate, 18%+
+            above expansion targets, and a hypothesis-first approach to every escalation.</p>
         <div class="hero-pills">
-            <span class="pill hi">SQL / MySQL / PostgreSQL</span>
-            <span class="pill hi">AI-Assisted Analysis</span>
-            <span class="pill">Funnel Analysis</span>
-            <span class="pill">Anomaly Detection</span>
-            <span class="pill">Cohort Thinking</span>
-            <span class="pill">HRMS / SaaS</span>
-            <span class="pill">GPT Workflows</span>
-            <span class="pill">Excel Dashboards</span>
+            <span class="pill hi">B2B Client Success</span>
+            <span class="pill hi">Stakeholder Management</span>
+            <span class="pill hi">SQL / MySQL</span>
+            <span class="pill b">SaaS / HRMS</span>
+            <span class="pill b">Upsell & Retention</span>
+            <span class="pill">Jira · Freshdesk · CRM</span>
+            <span class="pill">Onboarding & Training</span>
+            <span class="pill">AI-Assisted Workflows</span>
+            <span class="pill">QBR Leadership</span>
         </div>
         <div class="scroll-ind">scroll</div>
     </div>
 
-    <!-- WORK SECTION -->
-    <section id="work">
-        <div class="section-label">Selected work</div>
-        <div class="section-title">Analytics <em>in production</em></div>
+    <!-- ═══════════════ CSM SECTION (NEW) ═══════════════ -->
+    <section id="csm">
+        <div class="section-label">Customer success</div>
+        <div class="section-title">How I own the<br><em>client relationship</em></div>
+
+        <!-- KEY METRICS -->
+        <div class="metrics-row">
+            <div class="metric-cell">
+                <div class="val g">98%</div>
+                <div class="lbl">Client renewal rate</div>
+                <div class="delta up">↑ sustained across portfolio</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val b">18%+</div>
+                <div class="lbl">Above expansion targets</div>
+                <div class="delta up">↑ upsell / cross-sell</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val o">10–20</div>
+                <div class="lbl">Concurrent client projects</div>
+                <div class="delta" style="color:var(--muted)">enterprise accounts</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val g">~30%</div>
+                <div class="lbl">Recurring issues reduced</div>
+                <div class="delta up">↑ via RCA playbooks</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val b">20–25%</div>
+                <div class="lbl">Faster resolution</div>
+                <div class="delta up">↑ AI-assisted workflows</div>
+            </div>
+            <div class="metric-cell">
+                <div class="val o">95%+</div>
+                <div class="lbl">CSAT consistently</div>
+                <div class="delta" style="color:var(--muted)">structured feedback loops</div>
+            </div>
+        </div>
+
+        <!-- B2B CLIENT LIFECYCLE -->
+        <div style="margin-bottom:1.5rem">
+            <div
+                style="font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem">
+                B2B Client lifecycle ownership</div>
+            <div class="lifecycle-grid">
+                <div class="lc-step">
+                    <div class="lc-icon">🤝</div>
+                    <h4>Onboarding</h4>
+                    <p>Kickoffs, success metric definition, ownership assignment</p>
+                    <span class="lc-badge">Day 0–30</span>
+                </div>
+                <div class="lc-step">
+                    <div class="lc-icon">📈</div>
+                    <h4>Adoption</h4>
+                    <p>Feature rollout, training, usage monitoring, early churn signals</p>
+                    <span class="lc-badge">Month 1–3</span>
+                </div>
+                <div class="lc-step">
+                    <div class="lc-icon">🔍</div>
+                    <h4>Health Scoring</h4>
+                    <p>KPI dashboards, SQL-tracked engagement, risk flagging</p>
+                    <span class="lc-badge">Ongoing</span>
+                </div>
+                <div class="lc-step">
+                    <div class="lc-icon">💡</div>
+                    <h4>Expansion</h4>
+                    <p>QBRs, upsell identification, cross-sell execution</p>
+                    <span class="lc-badge">Quarterly</span>
+                </div>
+                <div class="lc-step">
+                    <div class="lc-icon">🔄</div>
+                    <h4>Renewal</h4>
+                    <p>Retention strategy, risk mitigation, stakeholder alignment</p>
+                    <span class="lc-badge">Annual</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONBOARDING + RETENTION TABS -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchCsmTab('onboard', this)">01 — Onboarding Framework</button>
+            <button class="tab-btn" onclick="switchCsmTab('retention', this)">02 — Retention & Health Score</button>
+            <button class="tab-btn" onclick="switchCsmTab('escalation', this)">03 — Escalation Playbook</button>
+            <button class="tab-btn" onclick="switchCsmTab('upsell', this)">04 — Upsell & QBR</button>
+        </div>
+
+        <!-- ONBOARD TAB -->
+        <div class="tab-panel active" id="cpanel-onboard">
+            <div class="two-col" style="margin-bottom:1.5rem;align-items:start">
+                <div>
+                    <h2
+                        style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:.75rem;line-height:1.2">
+                        Enterprise Client<br>Onboarding Framework</h2>
+                    <p style="font-size:14px;color:var(--muted);line-height:1.7">Designed and executed structured
+                        onboarding for enterprise HRMS clients — aligning cross-functional teams and reducing
+                        time-to-value from day one.</p>
+                    <div class="tags" style="margin-top:1rem">
+                        <span class="tag b">Jira project tracking</span>
+                        <span class="tag g">SLA adherence</span>
+                        <span class="tag o">Stakeholder alignment</span>
+                        <span class="tag">Cross-functional coord.</span>
+                    </div>
+                </div>
+                <div>
+                    <ul class="checklist">
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Kickoff call</strong> — Define success metrics, assign DRIs, set communication
+                                cadence</div>
+                        </li>
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Technical setup</strong> — Coordinate with Engineering on config, API setup,
+                                data migration</div>
+                        </li>
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Training delivery</strong> — Role-based product training sessions for HR,
+                                Finance, and Admin users</div>
+                        </li>
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Go-live monitoring</strong> — Track adoption metrics via SQL dashboard for
+                                first 30 days</div>
+                        </li>
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>30-day check-in</strong> — Structured review, resolve friction points, confirm
+                                expansion path</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="insight g"><strong>Result:</strong> Structured kickoffs with clearly defined ownership reduced
+                early-stage escalations by eliminating ambiguity over deliverable responsibility.</div>
+            <div class="insight w"><strong>Process improvement:</strong> Built onboarding SOPs and knowledge-base
+                articles that cut repetitive support queries by standardising first-week client experience.</div>
+        </div>
+
+        <!-- RETENTION TAB -->
+        <div class="tab-panel" id="cpanel-retention">
+            <div style="margin-bottom:1.5rem">
+                <h2
+                    style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:.75rem;line-height:1.2">
+                    Client Health Score<br>& Retention Signals</h2>
+                <p style="font-size:14px;color:var(--muted);line-height:1.7;max-width:600px">Tracked retention signals
+                    proactively — monitoring login frequency, feature adoption, ticket volume, and QBR sentiment to flag
+                    at-risk accounts before renewal.</p>
+            </div>
+            <div class="scorecard-grid">
+                <div class="scorecard-card">
+                    <div class="sc-label">Login frequency</div>
+                    <div class="sc-val">↑</div>
+                    <div class="sc-desc">Weekly SQL query tracking DAU/WAU per client — early warning for disengagement
+                    </div>
+                </div>
+                <div class="scorecard-card">
+                    <div class="sc-label">Feature adoption</div>
+                    <div class="sc-val">%</div>
+                    <div class="sc-desc">Module-level usage tracked; low adoption triggers proactive outreach and
+                        training</div>
+                </div>
+                <div class="scorecard-card">
+                    <div class="sc-label">Ticket trend</div>
+                    <div class="sc-val">↓</div>
+                    <div class="sc-desc">Rising ticket volume = risk signal; monitored via Freshdesk + SQL
+                        cross-reference</div>
+                </div>
+                <div class="scorecard-card">
+                    <div class="sc-label">NPS / CSAT</div>
+                    <div class="sc-val">95%+</div>
+                    <div class="sc-desc">Structured post-resolution and quarterly feedback loops — closed-loop on every
+                        concern</div>
+                </div>
+            </div>
+            <div class="chart-outer">
+                <h3>Illustrative: monthly retention health score — managed portfolio</h3>
+                <div class="chart-wrap" style="height:240px"><canvas id="retentionChart"></canvas></div>
+            </div>
+            <div class="insight g"><strong>Outcome:</strong> 98% renewal rate sustained by catching at-risk signals 6–8
+                weeks before renewal — leaving time for structured recovery conversations.</div>
+        </div>
+
+        <!-- ESCALATION TAB -->
+        <div class="tab-panel" id="cpanel-escalation">
+            <div class="two-col" style="margin-bottom:1.5rem;align-items:start">
+                <div>
+                    <h2
+                        style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:.75rem;line-height:1.2">
+                        Escalation Handling<br>& RCA Playbook</h2>
+                    <p style="font-size:14px;color:var(--muted);line-height:1.7">Handled complex B2B escalations across
+                        technical, process, and expectation-gap categories — owning resolution end-to-end and preventing
+                        recurrence through documented RCA.</p>
+                    <div class="tags" style="margin-top:1rem">
+                        <span class="tag b">Root Cause Analysis</span>
+                        <span class="tag g">Playbook creation</span>
+                        <span class="tag o">SLA negotiation</span>
+                        <span class="tag">Senior stakeholder comms</span>
+                    </div>
+                </div>
+                <div
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem">
+                    <div
+                        style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:1rem;letter-spacing:.05em">
+                        ESCALATION TRIAGE</div>
+                    <div style="margin-bottom:.85rem;font-size:13px">
+                        <div style="color:var(--red);font-weight:600;margin-bottom:.2rem">P1 — Client blocker</div>
+                        <div style="color:var(--muted)">Own resolution loop; Engineering bridge within 2h; senior
+                            stakeholder update every 4h</div>
+                    </div>
+                    <div style="margin-bottom:.85rem;font-size:13px">
+                        <div style="color:var(--accent3);font-weight:600;margin-bottom:.2rem">P2 — Workflow degraded
+                        </div>
+                        <div style="color:var(--muted)">Root cause scoped within 24h; workaround provided; fix committed
+                            with ETA</div>
+                    </div>
+                    <div style="font-size:13px">
+                        <div style="color:var(--green);font-weight:600;margin-bottom:.2rem">P3 — Feature / process gap
+                        </div>
+                        <div style="color:var(--muted)">Logged to Product; client update with roadmap context;
+                            expectation set</div>
+                    </div>
+                </div>
+            </div>
+            <div class="insight g"><strong>~30% recurring issue reduction:</strong> Systematic RCA after every P1/P2
+                escalation — building playbooks and process corrections that prevented repeat failures across the
+                portfolio.</div>
+            <div class="insight w"><strong>AI-assisted investigation:</strong> Used GPT to accelerate SQL-based root
+                cause queries, compressing investigation cycles by 20–25% without sacrificing accuracy.</div>
+        </div>
+
+        <!-- UPSELL TAB -->
+        <div class="tab-panel" id="cpanel-upsell">
+            <div style="margin-bottom:1.5rem">
+                <h2
+                    style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:.75rem;line-height:1.2">
+                    QBR Leadership &<br>Expansion Strategy</h2>
+                <p style="font-size:14px;color:var(--muted);line-height:1.7;max-width:600px">Led Quarterly Business
+                    Reviews with senior partner leadership — translating KPI data into strategic recommendations that
+                    opened upsell and cross-sell conversations.</p>
+            </div>
+            <div class="two-col">
+                <div class="chart-outer">
+                    <h3>Illustrative: expansion revenue vs target (quarterly)</h3>
+                    <div class="chart-wrap" style="height:220px"><canvas id="upsellChart"></canvas></div>
+                </div>
+                <div>
+                    <div
+                        style="font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem">
+                        QBR structure I use</div>
+                    <ul class="checklist">
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Health review</strong> — Usage trends, adoption gaps, ticket analysis</div>
+                        </li>
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Value delivered</strong> — ROI framing, time-saved metrics, milestone recap
+                            </div>
+                        </li>
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Roadmap alignment</strong> — Upcoming features tied to client's business goals
+                            </div>
+                        </li>
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Expansion proposal</strong> — Module add-ons, seat expansion, adjacent needs
+                            </div>
+                        </li>
+                        <li>
+                            <div class="check-icon">✓</div>
+                            <div><strong>Success plan</strong> — Agreed next-90-day objectives with named owners</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="insight g"><strong>18%+ above expansion targets:</strong> Consultative QBR approach — connecting
+                client pain points identified in data to concrete product solutions — drove consistent above-quota
+                expansion.</div>
+        </div>
+
+        <!-- CRM & TOOLS -->
+        <div style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)">
+            <div
+                style="font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem">
+                CRM, project & support tools</div>
+            <div class="tools-row">
+                <div class="tool-chip"><span class="tool-dot"></span>Jira</div>
+                <div class="tool-chip"><span class="tool-dot"></span>Freshdesk</div>
+                <div class="tool-chip"><span class="tool-dot"></span>Azure DevOps</div>
+                <div class="tool-chip"><span class="tool-dot"></span>Zoho CRM</div>
+                <div class="tool-chip"><span class="tool-dot"></span>Salesforce</div>
+                <div class="tool-chip"><span class="tool-dot"></span>ServiceNow</div>
+                <div class="tool-chip"><span class="tool-dot"></span>HubSpot</div>
+                <div class="tool-chip"><span class="tool-dot"></span>Intercom</div>
+                <div class="tool-chip"><span class="tool-dot"></span>Power BI</div>
+                <div class="tool-chip"><span class="tool-dot"></span>Google Workspace</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ ANALYTICS WORK SECTION ═══════════════ -->
+    <section id="work" style="border-top:1px solid var(--border)">
+        <div class="section-label">Analytics in production</div>
+        <div class="section-title">Data that <em>found</em><br>the answer</div>
 
         <div class="metrics-row">
             <div class="metric-cell">
@@ -910,7 +1421,6 @@
             </div>
         </div>
 
-        <!-- TABS -->
         <div class="tab-nav">
             <button class="tab-btn active" onclick="switchTab('funnel', this)">01 — Workflow Funnel</button>
             <button class="tab-btn" onclick="switchTab('anomaly', this)">02 — Anomaly Detection</button>
@@ -926,11 +1436,9 @@
                         HRMS Workflow<br>Drop-off Analysis</h2>
                     <p style="font-size:14px;color:var(--muted);line-height:1.7">Analyzed multi-stage approval workflows
                         across 124K+ records to identify where employees were falling out of completion — and why.</p>
-                    <div class="tags" style="margin-top:1rem">
-                        <span class="tag b">MySQL</span>
-                        <span class="tag g">Cohort Analysis</span>
-                        <span class="tag o">Hypothesis Testing</span>
-                        <span class="tag">GPT-assisted</span>
+                    <div class="tags">
+                        <span class="tag b">MySQL</span><span class="tag g">Cohort Analysis</span><span
+                            class="tag o">Hypothesis Testing</span><span class="tag">GPT-assisted</span>
                     </div>
                 </div>
                 <div
@@ -961,7 +1469,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="chart-outer">
                 <h3>Approval funnel — completion % per stage
                     <select id="funnel-mod" onchange="updateFunnel()" style="margin-left:1rem">
@@ -970,22 +1477,16 @@
                         <option value="onboard">Onboarding</option>
                     </select>
                 </h3>
-                <div class="legend">
-                    <span><span class="leg" style="background:#c8f064"></span>Completion %</span>
-                    <span><span class="leg" style="background:#f06464"></span>Drop-off %</span>
-                </div>
+                <div class="legend"><span><span class="leg" style="background:#c8f064"></span>Completion
+                        %</span><span><span class="leg" style="background:#f06464"></span>Drop-off %</span></div>
                 <div class="chart-wrap" style="height:280px"><canvas id="funnelChart"></canvas></div>
             </div>
-
-            <div>
-                <div class="insight g"><strong>Root cause found:</strong> Stage 3 drop-off traced to missing L2 manager
-                    nodes in 14% of org units — workflow engine timed out silently with no error surfaced to users.
-                </div>
-                <div class="insight w"><strong>Secondary bottleneck:</strong> Stage 5 (Finance sign-off) adds avg 3.2
-                    days — not a drop-off but inflates total time-to-complete by 40%.</div>
-                <div class="insight g"><strong>After fix:</strong> Patching hierarchy configs lifted Stage 3 from 58% →
-                    79% in the next cycle. Monitored via weekly SQL report.</div>
-            </div>
+            <div class="insight g"><strong>Root cause found:</strong> Stage 3 drop-off traced to missing L2 manager
+                nodes in 14% of org units — workflow engine timed out silently with no error surfaced to users.</div>
+            <div class="insight w"><strong>Secondary bottleneck:</strong> Stage 5 (Finance sign-off) adds avg 3.2 days —
+                not a drop-off but inflates total time-to-complete by 40%.</div>
+            <div class="insight g"><strong>After fix:</strong> Patching hierarchy configs lifted Stage 3 from 58% → 79%
+                in the next cycle. Monitored via weekly SQL report.</div>
         </div>
 
         <!-- ANOMALY -->
@@ -998,10 +1499,9 @@
                     <p style="font-size:14px;color:var(--muted);line-height:1.7">Detected a pattern of attendance
                         mismatches across 207K records, traced to a batch job colliding with API sync windows, with
                         downstream payroll impact.</p>
-                    <div class="tags" style="margin-top:1rem">
-                        <span class="tag b">Cross-source validation</span>
-                        <span class="tag g">API vs DB comparison</span>
-                        <span class="tag o">Pattern detection</span>
+                    <div class="tags">
+                        <span class="tag b">Cross-source validation</span><span class="tag g">API vs DB
+                            comparison</span><span class="tag o">Pattern detection</span>
                     </div>
                 </div>
                 <div
@@ -1012,17 +1512,14 @@
                     <div id="anomaly-breakdown"></div>
                 </div>
             </div>
-
             <div class="chart-outer">
                 <h3>Anomaly frequency by day of week</h3>
-                <div class="legend">
-                    <span><span class="leg" style="background:#f06464"></span>API sync failures</span>
-                    <span><span class="leg" style="background:#f0a064"></span>Duplicate punches</span>
-                    <span><span class="leg" style="background:#64c8f0"></span>Missing check-outs</span>
-                </div>
+                <div class="legend"><span><span class="leg" style="background:#f06464"></span>API sync
+                        failures</span><span><span class="leg" style="background:#f0a064"></span>Duplicate
+                        punches</span><span><span class="leg" style="background:#64c8f0"></span>Missing
+                        check-outs</span></div>
                 <div class="chart-wrap" style="height:280px"><canvas id="anomalyChart"></canvas></div>
             </div>
-
             <div style="margin-top:1.5rem">
                 <div
                     style="font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem">
@@ -1069,7 +1566,6 @@
                     analyzed 10K–50K row datasets for business research reporting. Built Excel dashboards and reduced
                     turnaround time by ~25% through process standardization.</p>
             </div>
-
             <div class="two-col">
                 <div class="chart-outer">
                     <h3>Report turnaround time (days)</h3>
@@ -1080,22 +1576,16 @@
                     <div class="chart-wrap" style="height:220px"><canvas id="hansaPie"></canvas></div>
                 </div>
             </div>
-
             <div class="insight g"><strong>Key win:</strong> Standardised the data ingestion template across 6 field
                 research teams — eliminated the #1 class of formatting errors, saving ~2 days of rework per reporting
                 cycle.</div>
             <div class="insight" style="margin-top:.75rem"><strong>Methods:</strong> Excel pivot tables,
                 VLOOKUP/INDEX-MATCH, conditional formatting, cross-source deduplication, structured stakeholder
                 reporting.</div>
-
-            <div class="tags" style="margin-top:1.25rem">
-                <span class="tag b">Excel Advanced</span>
-                <span class="tag b">Pivot Tables</span>
-                <span class="tag g">Data Deduplication</span>
-                <span class="tag g">Outlier Flagging</span>
-                <span class="tag o">Stakeholder Reports</span>
-                <span class="tag o">Business KPIs</span>
-                <span class="tag">10K–50K row datasets</span>
+            <div class="tags">
+                <span class="tag b">Excel Advanced</span><span class="tag b">Pivot Tables</span><span class="tag g">Data
+                    Deduplication</span><span class="tag g">Outlier Flagging</span><span class="tag o">Stakeholder
+                    Reports</span><span class="tag o">Business KPIs</span><span class="tag">10K–50K row datasets</span>
             </div>
         </div>
     </section>
@@ -1104,6 +1594,41 @@
     <section id="sql" style="border-top:1px solid var(--border)">
         <div class="section-label">SQL playbook</div>
         <div class="section-title">Queries that<br><em>found</em> the answer</div>
+
+        <!-- CLIENT HEALTH SQL (NEW) -->
+        <div class="sql-wrap">
+            <div class="sql-header">
+                <h3>client_health_score.sql — at-risk account detection</h3>
+                <span class="sql-badge">MySQL</span>
+            </div>
+            <pre class="sql"><span class="cm">-- Weekly client health score: flags accounts with low engagement or rising ticket volume</span>
+<span class="kw">SELECT</span>
+    c.client_id,
+    c.client_name,
+    c.renewal_date,
+    <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> u.login_date)                            <span class="kw">AS</span> active_days_last30,
+    <span class="fn">COUNT</span>(t.id)                                              <span class="kw">AS</span> open_tickets,
+    <span class="fn">ROUND</span>(f.feature_modules_used * 100.0 / f.total_modules, 1) <span class="kw">AS</span> adoption_pct,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> u.login_date) < 10
+          <span class="kw">OR</span>  <span class="fn">COUNT</span>(t.id) > 5
+          <span class="kw">OR</span>  f.feature_modules_used * 100.0 / f.total_modules < 40
+        <span class="kw">THEN</span> <span class="str">'at_risk'</span>
+        <span class="kw">WHEN</span> <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> u.login_date) > 20
+          <span class="kw">AND</span> f.feature_modules_used * 100.0 / f.total_modules > 70
+        <span class="kw">THEN</span> <span class="str">'healthy'</span>
+        <span class="kw">ELSE</span> <span class="str">'monitor'</span>
+    <span class="kw">END</span>                                                       <span class="kw">AS</span> health_status
+<span class="kw">FROM</span>   clients c
+<span class="kw">LEFT JOIN</span> user_logins u
+    <span class="kw">ON</span>  c.client_id = u.client_id
+    <span class="kw">AND</span> u.login_date >= <span class="fn">DATE_SUB</span>(<span class="fn">CURDATE</span>(), <span class="kw">INTERVAL</span> 30 <span class="kw">DAY</span>)
+<span class="kw">LEFT JOIN</span> support_tickets t
+    <span class="kw">ON</span>  c.client_id = t.client_id <span class="kw">AND</span> t.status = <span class="str">'open'</span>
+<span class="kw">LEFT JOIN</span> feature_adoption f <span class="kw">ON</span> c.client_id = f.client_id
+<span class="kw">GROUP BY</span> c.client_id, c.client_name, c.renewal_date, f.feature_modules_used, f.total_modules
+<span class="kw">ORDER BY</span> health_status, c.renewal_date <span class="kw">ASC</span>;</pre>
+        </div>
 
         <div class="sql-wrap">
             <div class="sql-header">
@@ -1152,32 +1677,6 @@
 
         <div class="sql-wrap">
             <div class="sql-header">
-                <h3>payroll_discrepancy.sql — attendance vs payroll reconciliation</h3>
-                <span class="sql-badge">MySQL</span>
-            </div>
-            <pre class="sql"><span class="cm">-- Flag employees where payroll days and attendance days diverge by > 1</span>
-<span class="kw">SELECT</span>
-    p.employee_id,
-    p.month_year,
-    p.payable_days                                           <span class="kw">AS</span> payroll_days,
-    <span class="fn">COUNT</span>(a.id)                                             <span class="kw">AS</span> attendance_days,
-    p.payable_days - <span class="fn">COUNT</span>(a.id)                           <span class="kw">AS</span> discrepancy,
-    <span class="kw">CASE</span>
-        <span class="kw">WHEN</span> p.payable_days - <span class="fn">COUNT</span>(a.id) > 0  <span class="kw">THEN</span> <span class="str">'overpaid_risk'</span>
-        <span class="kw">WHEN</span> p.payable_days - <span class="fn">COUNT</span>(a.id) < 0  <span class="kw">THEN</span> <span class="str">'underpaid_risk'</span>
-    <span class="kw">END</span>                                                      <span class="kw">AS</span> risk_flag
-<span class="kw">FROM</span>   payroll_summary p
-<span class="kw">LEFT JOIN</span> attendance_records a
-    <span class="kw">ON</span>  p.employee_id = a.employee_id
-    <span class="kw">AND</span> a.month_year  = p.month_year
-    <span class="kw">AND</span> a.status      = <span class="str">'present'</span>
-<span class="kw">GROUP BY</span> p.employee_id, p.payable_days, p.month_year
-<span class="kw">HAVING</span>  <span class="fn">ABS</span>(p.payable_days - <span class="fn">COUNT</span>(a.id)) > 1
-<span class="kw">ORDER BY</span> <span class="fn">ABS</span>(discrepancy) <span class="kw">DESC</span>;</pre>
-        </div>
-
-        <div class="sql-wrap">
-            <div class="sql-header">
                 <h3>hierarchy_gap_finder.sql — root cause validation</h3>
                 <span class="sql-badge">MySQL</span>
             </div>
@@ -1202,21 +1701,21 @@
     <!-- ABOUT SECTION -->
     <section id="about" style="border-top:1px solid var(--border)">
         <div class="section-label">Background</div>
-        <div class="section-title">Analyst,<br><em>not reporter.</em></div>
+        <div class="section-title">CSM &amp; analyst,<br><em>not just reporter.</em></div>
 
         <div class="about-grid">
             <div class="about-body">
-                <p style="margin-bottom:1.25rem">I'm a product-focused data analyst with <strong>3+ years</strong>
-                    working on large-scale SaaS systems at Convergence IT Services, where I operate at the intersection
-                    of engineering, product, and operations data.</p>
-                <p style="margin-bottom:1.25rem">My approach is <strong>hypothesis-first</strong>: I don't explore data
-                    hoping something shows up — I form a testable hypothesis, write queries to validate or kill it, and
-                    escalate only when I have something actionable.</p>
+                <p style="margin-bottom:1.25rem">I'm a <strong>B2B Customer Success professional</strong> with 3+ years
+                    managing enterprise client portfolios in fast-paced SaaS environments — at Convergence IT Services
+                    (uKnowva HRMS), where I own client relationships end-to-end from onboarding to renewal.</p>
+                <p style="margin-bottom:1.25rem">My CSM approach is <strong>data-first</strong>: I use SQL and KPI
+                    dashboards to proactively identify health signals, flag churn risks early, and ground every QBR
+                    conversation in concrete numbers — not gut feel.</p>
                 <p style="margin-bottom:1.25rem">I actively use <strong>GPT and AI tooling</strong> as a core part of my
-                    workflow — not as a novelty, but to accelerate SQL generation, explore edge cases faster, and
-                    improve pattern detection. This has reduced my investigation cycle by ~22%.</p>
-                <p>Currently based in Mumbai. Open to <strong>remote-first product analytics roles</strong> where I can
-                    own analysis end-to-end.</p>
+                    workflow — to accelerate investigation, draft communications faster, and surface patterns that would
+                    otherwise take days. This has compressed resolution cycles by 20–25%.</p>
+                <p>Currently based in Mumbai. Open to <strong>remote-first B2B customer success roles</strong> —
+                    especially SaaS, EdTech, or LMS environments where I can own client outcomes end-to-end.</p>
                 <div class="tags" style="margin-top:1.5rem">
                     <span class="tag g">MCA — Univ. of Mumbai (2022–24)</span>
                     <span class="tag b">BSc Computer Science (2017–20)</span>
@@ -1227,62 +1726,67 @@
 
             <div class="about-sidebar">
                 <div class="skill-block">
-                    <div class="skill-label">Data & SQL</div>
-                    <div class="skill-bar-row"><span class="skill-name">MySQL</span>
+                    <div class="skill-label">Client Success</div>
+                    <div class="skill-bar-row"><span class="skill-name">Stakeholder Mgmt</span>
                         <div class="skill-bar">
-                            <div class="skill-fill" data-w="92"></div>
-                        </div><span class="skill-pct">92%</span>
+                            <div class="skill-fill" data-w="93"></div>
+                        </div><span class="skill-pct">93%</span>
                     </div>
-                    <div class="skill-bar-row"><span class="skill-name">PostgreSQL</span>
+                    <div class="skill-bar-row"><span class="skill-name">Client Retention</span>
                         <div class="skill-bar">
-                            <div class="skill-fill" data-w="72"></div>
-                        </div><span class="skill-pct">72%</span>
+                            <div class="skill-fill" data-w="90"></div>
+                        </div><span class="skill-pct">90%</span>
                     </div>
-                    <div class="skill-bar-row"><span class="skill-name">Excel</span>
+                    <div class="skill-bar-row"><span class="skill-name">Upsell / QBRs</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="85"></div>
+                        </div><span class="skill-pct">85%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">Onboarding</span>
                         <div class="skill-bar">
                             <div class="skill-fill" data-w="88"></div>
                         </div><span class="skill-pct">88%</span>
                     </div>
-                    <div class="skill-bar-row"><span class="skill-name">Python</span>
-                        <div class="skill-bar">
-                            <div class="skill-fill" data-w="45"></div>
-                        </div><span class="skill-pct">45%</span>
-                    </div>
                 </div>
                 <div class="skill-block">
-                    <div class="skill-label">Analytics</div>
-                    <div class="skill-bar-row"><span class="skill-name">Funnel</span>
+                    <div class="skill-label">Data & SQL</div>
+                    <div class="skill-bar-row"><span class="skill-name">MySQL</span>
                         <div class="skill-bar">
-                            <div class="skill-fill" data-w="90" style="background:var(--accent2)"></div>
-                        </div><span class="skill-pct">90%</span>
+                            <div class="skill-fill" data-w="92" style="background:var(--accent2)"></div>
+                        </div><span class="skill-pct">92%</span>
                     </div>
-                    <div class="skill-bar-row"><span class="skill-name">Anomaly det.</span>
-                        <div class="skill-bar">
-                            <div class="skill-fill" data-w="85" style="background:var(--accent2)"></div>
-                        </div><span class="skill-pct">85%</span>
-                    </div>
-                    <div class="skill-bar-row"><span class="skill-name">A/B Testing</span>
-                        <div class="skill-bar">
-                            <div class="skill-fill" data-w="68" style="background:var(--accent2)"></div>
-                        </div><span class="skill-pct">68%</span>
-                    </div>
-                    <div class="skill-bar-row"><span class="skill-name">KPI tracking</span>
+                    <div class="skill-bar-row"><span class="skill-name">Excel</span>
                         <div class="skill-bar">
                             <div class="skill-fill" data-w="88" style="background:var(--accent2)"></div>
                         </div><span class="skill-pct">88%</span>
                     </div>
+                    <div class="skill-bar-row"><span class="skill-name">Power BI</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="72" style="background:var(--accent2)"></div>
+                        </div><span class="skill-pct">72%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">Python</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="45" style="background:var(--accent2)"></div>
+                        </div><span class="skill-pct">45%</span>
+                    </div>
                 </div>
                 <div class="skill-block">
-                    <div class="skill-label">AI workflow</div>
-                    <div class="skill-bar-row"><span class="skill-name">GPT prompting</span>
+                    <div class="skill-label">Tools & AI</div>
+                    <div class="skill-bar-row"><span class="skill-name">Jira / PM</span>
                         <div class="skill-bar">
-                            <div class="skill-fill" data-w="88" style="background:var(--accent3)"></div>
-                        </div><span class="skill-pct">88%</span>
+                            <div class="skill-fill" data-w="90" style="background:var(--accent3)"></div>
+                        </div><span class="skill-pct">90%</span>
                     </div>
-                    <div class="skill-bar-row"><span class="skill-name">AI SQL gen.</span>
+                    <div class="skill-bar-row"><span class="skill-name">CRM tools</span>
                         <div class="skill-bar">
                             <div class="skill-fill" data-w="82" style="background:var(--accent3)"></div>
                         </div><span class="skill-pct">82%</span>
+                    </div>
+                    <div class="skill-bar-row"><span class="skill-name">GPT workflows</span>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-w="88" style="background:var(--accent3)"></div>
+                        </div><span class="skill-pct">88%</span>
                     </div>
                 </div>
             </div>
@@ -1298,24 +1802,26 @@
         <div class="footer-links">
             <a href="https://linkedin.com/in/shailendrasinghsisodia" target="_blank">LinkedIn ↗</a>
             <a href="mailto:shailendrasinghsisodiarags@gmail.com">Email ↗</a>
+            <a href="Shailendra_Sisodia_Resume.pdf" download class="resume-btn" style="font-size:12px">↓ Resume PDF</a>
         </div>
     </footer>
 
     <script>
+        // ── CHART DEFAULTS ──
+        const gc = 'rgba(255,255,255,0.05)';
+        const lc = '#4a4a48';
+        Chart.defaults.color = lc;
+
         const funnelData = {
             leave: { comp: [100, 94, 72, 68, 65, 61], drop: [0, 6, 22, 4, 3, 4] },
             expense: { comp: [100, 91, 85, 76, 70, 64], drop: [0, 9, 6, 9, 6, 6] },
             onboard: { comp: [100, 88, 80, 74, 69, 66], drop: [0, 12, 8, 6, 5, 3] }
         };
         const stages = ['Initiated', 'Submitted', 'L1 Approval', 'L2 Approval', 'Finance', 'Completed'];
-        const gc = 'rgba(255,255,255,0.05)';
-        const lc = '#4a4a48';
 
-        let funnelChart, anomalyChart, hansaBar, hansaPie;
+        let funnelChart, anomalyChart, hansaBar, hansaPie, retentionChart, upsellChart;
 
-        function makeChart(id, cfg) {
-            return new Chart(document.getElementById(id), cfg);
-        }
+        function makeChart(id, cfg) { return new Chart(document.getElementById(id), cfg); }
 
         function buildFunnel(mod) {
             const d = funnelData[mod];
@@ -1323,8 +1829,7 @@
             funnelChart = makeChart('funnelChart', {
                 type: 'bar',
                 data: {
-                    labels: stages,
-                    datasets: [
+                    labels: stages, datasets: [
                         { label: 'Completion %', data: d.comp, backgroundColor: '#c8f064', borderRadius: 4 },
                         { label: 'Drop-off %', data: d.drop, backgroundColor: '#f06464', borderRadius: 4 }
                     ]
@@ -1339,17 +1844,13 @@
                 }
             });
         }
-
-        function updateFunnel() {
-            buildFunnel(document.getElementById('funnel-mod').value);
-        }
+        function updateFunnel() { buildFunnel(document.getElementById('funnel-mod').value); }
 
         function buildAnomaly() {
             anomalyChart = makeChart('anomalyChart', {
                 type: 'bar',
                 data: {
-                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-                    datasets: [
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], datasets: [
                         { label: 'API sync failures', data: [320, 180, 160, 170, 310, 420, 280], backgroundColor: '#f06464', borderRadius: 3 },
                         { label: 'Duplicate punches', data: [90, 60, 55, 62, 88, 130, 70], backgroundColor: '#f0a064', borderRadius: 3 },
                         { label: 'Missing check-outs', data: [210, 130, 115, 120, 195, 260, 150], backgroundColor: '#64c8f0', borderRadius: 3 }
@@ -1364,34 +1865,27 @@
                     }
                 }
             });
-
-            // Anomaly breakdown bars
             const breakdown = [
                 { label: 'API sync failures', val: 4724, pct: 53, color: '#f06464' },
                 { label: 'Missing check-outs', val: 2640, pct: 30, color: '#64c8f0' },
                 { label: 'Duplicate punches', val: 1560, pct: 17, color: '#f0a064' }
             ];
-            const el = document.getElementById('anomaly-breakdown');
-            el.innerHTML = breakdown.map(b => `
-    <div style="margin-bottom:1rem">
-      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-        <span style="font-size:12px;color:#7a7872">${b.label}</span>
-        <span style="font-family:'DM Mono',monospace;font-size:11px;color:${b.color}">${b.val.toLocaleString()}</span>
-      </div>
-      <div style="height:3px;background:#1e1e1e;border-radius:2px">
-        <div style="height:100%;width:${b.pct}%;background:${b.color};border-radius:2px;transition:width 1s .3s"></div>
-      </div>
-    </div>
-  `).join('');
+            document.getElementById('anomaly-breakdown').innerHTML = breakdown.map(b => `
+        <div style="margin-bottom:1rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+            <span style="font-size:12px;color:#7a7872">${b.label}</span>
+            <span style="font-family:'DM Mono',monospace;font-size:11px;color:${b.color}">${b.val.toLocaleString()}</span>
+          </div>
+          <div style="height:3px;background:#1e1e1e;border-radius:2px">
+            <div style="height:100%;width:${b.pct}%;background:${b.color};border-radius:2px;transition:width 1s .3s"></div>
+          </div>
+        </div>`).join('');
         }
 
         function buildHansa() {
             hansaBar = makeChart('hansaBar', {
                 type: 'bar',
-                data: {
-                    labels: ['Before', 'After'],
-                    datasets: [{ data: [8.2, 6.1], backgroundColor: ['#4a4a48', '#c8f064'], borderRadius: 6 }]
-                },
+                data: { labels: ['Before', 'After'], datasets: [{ data: [8.2, 6.1], backgroundColor: ['#4a4a48', '#c8f064'], borderRadius: 6 }] },
                 options: {
                     responsive: true, maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
@@ -1401,7 +1895,6 @@
                     }
                 }
             });
-
             hansaPie = makeChart('hansaPie', {
                 type: 'doughnut',
                 data: {
@@ -1409,30 +1902,87 @@
                     datasets: [{ data: [38, 27, 22, 13], backgroundColor: ['#f06464', '#f0a064', '#64c8f0', '#64d49a'], borderWidth: 0 }]
                 },
                 options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '62%',
+                    plugins: { legend: { position: 'bottom', labels: { color: lc, font: { size: 11, family: 'DM Mono' }, boxWidth: 8, padding: 10 } } }
+                }
+            });
+        }
+
+        function buildRetention() {
+            if (retentionChart) return;
+            const months = ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+            retentionChart = makeChart('retentionChart', {
+                type: 'line',
+                data: {
+                    labels: months, datasets: [
+                        { label: 'Healthy', data: [68, 70, 72, 74, 76, 78, 80, 82], borderColor: '#64d49a', backgroundColor: 'rgba(100,212,154,0.08)', fill: true, tension: .4, pointRadius: 3 },
+                        { label: 'Monitor', data: [22, 20, 19, 17, 16, 14, 13, 11], borderColor: '#f0a064', backgroundColor: 'rgba(240,160,100,0.05)', fill: true, tension: .4, pointRadius: 3 },
+                        { label: 'At risk', data: [10, 10, 9, 9, 8, 8, 7, 7], borderColor: '#f06464', backgroundColor: 'rgba(240,100,100,0.05)', fill: true, tension: .4, pointRadius: 3 }
+                    ]
+                },
+                options: {
                     responsive: true, maintainAspectRatio: false,
-                    cutout: '62%',
-                    plugins: {
-                        legend: { position: 'bottom', labels: { color: lc, font: { size: 11, family: 'DM Mono' }, boxWidth: 8, padding: 10 } }
+                    plugins: { legend: { labels: { color: lc, font: { size: 11, family: 'DM Mono' }, boxWidth: 8 } } },
+                    scales: {
+                        x: { ticks: { color: lc, font: { size: 11, family: 'DM Mono' } }, grid: { color: gc }, border: { display: false } },
+                        y: { ticks: { color: lc, font: { size: 11, family: 'DM Mono' }, callback: v => v + '%' }, grid: { color: gc }, border: { display: false }, max: 100 }
                     }
                 }
             });
         }
 
-        // TAB SWITCHING
+        function buildUpsell() {
+            if (upsellChart) return;
+            upsellChart = makeChart('upsellChart', {
+                type: 'bar',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [
+                        { label: 'Target', data: [100, 100, 100, 100], backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 4 },
+                        { label: 'Actual', data: [112, 118, 121, 126], backgroundColor: '#c8f064', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: lc, font: { size: 11, family: 'DM Mono' }, boxWidth: 8 } } },
+                    scales: {
+                        x: { ticks: { color: lc, font: { size: 12, family: 'DM Mono' } }, grid: { display: false }, border: { display: false } },
+                        y: { ticks: { color: lc, font: { size: 11, family: 'DM Mono' }, callback: v => v + '%' }, grid: { color: gc }, border: { display: false }, min: 80, max: 140 }
+                    }
+                }
+            });
+        }
+
+        // ── TAB SWITCHING (work section) ──
         const chartBuilders = {
             anomaly: () => { if (!anomalyChart) buildAnomaly(); },
             hansa: () => { if (!hansaBar) buildHansa(); }
         };
-
         function switchTab(id, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn:not(.csm-tab)').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('[id^="panel-"]').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
             document.getElementById('panel-' + id).classList.add('active');
             if (chartBuilders[id]) chartBuilders[id]();
         }
 
-        // SKILL BARS — animate on scroll
+        // ── TAB SWITCHING (CSM section) ──
+        const csmBuilders = {
+            retention: () => buildRetention(),
+            upsell: () => buildUpsell()
+        };
+        function switchCsmTab(id, btn) {
+            document.querySelectorAll('.tab-btn.csm-tab').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('[id^="cpanel-"]').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('cpanel-' + id).classList.add('active');
+            if (csmBuilders[id]) csmBuilders[id]();
+        }
+
+        // Mark CSM tab buttons
+        document.querySelectorAll('#csm .tab-btn').forEach(b => b.classList.add('csm-tab'));
+
+        // ── SKILL BAR ANIMATION ──
         const observer = new IntersectionObserver(entries => {
             entries.forEach(e => {
                 if (e.isIntersecting) {
@@ -1442,7 +1992,6 @@
                 }
             });
         }, { threshold: 0.3 });
-
         document.querySelectorAll('.about-sidebar').forEach(el => observer.observe(el));
 
         // INIT
